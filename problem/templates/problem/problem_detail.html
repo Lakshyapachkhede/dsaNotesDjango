@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem - {{ problem.title }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-okaidia.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.js"></script>
+</head>
+
+<body class="bg-light">
+  <div class="container py-5">
+
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <h2 class="card-title">{{ problem.title }}</h2>
+        <p class="text-muted mb-1">
+          {{ problem.date }} • {{ problem.get_difficulty_display }}
+        </p>
+
+        <hr>
+        <h5>Code:</h5>
+        <pre class="rounded p-3"><code class="language-cpp">{{ problem.code|escape }}</code></pre>
+
+        {% if problem.notes %}
+          <h5 class="mt-4">Notes:</h5>
+          <p>{{ problem.notes }}</p>
+        {% endif %}
+
+        <h5 class="mt-4">Links:</h5>
+        <ul>
+          {% if problem.gfgLink %}<li><a href="{{ problem.gfgLink }}" target="_blank">GeeksforGeeks</a></li>{% endif %}
+          {% if problem.leetCodeLink %}<li><a href="{{ problem.leetCodeLink }}" target="_blank">LeetCode</a></li>{% endif %}
+          {% if problem.otherLink %}<li><a href="{{ problem.otherLink }}" target="_blank">Other</a></li>{% endif %}
+        </ul>
+
+        <a href="{% url 'problem-list' %}" class="btn btn-outline-primary mt-4">← Back to All Problems</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
